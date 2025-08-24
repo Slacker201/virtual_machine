@@ -15,7 +15,7 @@ pub enum OpCode {
     LoadC32(RegisterAddress, ConstantU32),
     Load8(RegisterAddress, MemoryAddress),
     Load32(RegisterAddress, MemoryAddress),
-    //Store8(RegisterAddress, MemoryAddress),
+    Store8(RegisterAddress, MemoryAddress),
     Store32(RegisterAddress, MemoryAddress),
     SystemOut(RegisterAddress),
     //SystemIn(RegisterAddress),

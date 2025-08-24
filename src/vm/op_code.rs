@@ -28,4 +28,5 @@ pub enum OpCode {
     Mul(RegisterAddress, RegisterAddress, RegisterAddress),
     Gt(RegisterAddress, RegisterAddress, RegisterAddress),
     Lt(RegisterAddress, RegisterAddress, RegisterAddress),
+    Eq(RegisterAddress, RegisterAddress, RegisterAddress),
 }

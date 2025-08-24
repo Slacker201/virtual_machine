@@ -102,6 +102,12 @@ impl Executer {
                     pc = *instruction_address as usize;
                     normal_pc_move = false;
                 },
+                OpCode::CJMP(register, instruction_address) => {
+                    if self.reg(register) != 0 {
+                        pc = *instruction_address as usize;
+                        normal_pc_move = false;
+                    }
+                }
             }
 
             if normal_pc_move {

@@ -30,4 +30,5 @@ pub enum OpCode {
     Lt(RegisterAddress, RegisterAddress, RegisterAddress),
     Eq(RegisterAddress, RegisterAddress, RegisterAddress),
     UJMP(InstructionAddress),
+    CJMP(RegisterAddress, InstructionAddress),
 }

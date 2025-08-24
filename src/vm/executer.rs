@@ -89,6 +89,9 @@ impl Executer {
                     self.memory.set(*mem_addr1, self.memory.get(*mem_addr2));
                     self.memory.set(*mem_addr2, v_m1);
                 }
+                OpCode::Gt(r1, r2, r3) => {
+                    self.set_reg(r1, (self.reg(r2) > self.reg(r3)) as u32);
+                }
             }
 
             if normal_pc_move {

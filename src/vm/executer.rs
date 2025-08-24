@@ -61,6 +61,9 @@ impl Executer {
                     self.registers[*r1 as usize] = self.registers[*r2 as usize];
                     self.registers[*r2 as usize] = v_r1;
                 }
+                OpCode::CopyM(mem_addr1, mem_addr2) => {
+                    self.memory.set(*mem_addr2, self.memory.get(*mem_addr1));
+                }
             }
 
             if normal_pc_move {

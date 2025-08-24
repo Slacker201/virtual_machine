@@ -1,0 +1,54 @@
+#![allow(dead_code)]
+use crate::vm::{memory::Memory, op_code::OpCode};
+
+
+
+
+
+pub struct Executer {
+    fn_stack: Vec<u32>,
+    registers: [u32; 256],
+    memory: Memory,
+}
+
+
+impl Executer {
+    pub fn new() -> Executer {
+        Executer { fn_stack: Vec::new(), registers: [0; 256], memory: Memory::new() }
+    }
+    pub fn execute(&mut self, bytecode: Vec<OpCode>) {
+        let mut pc = 0;
+        let mut normal_pc_move;
+        loop {
+            normal_pc_move = true;
+            if pc >= bytecode.len() {
+                break;
+            }
+
+            match &bytecode[pc] {
+                OpCode::LoadC32(register, constant) => {
+                    self.registers[*register as usize] = *constant;
+                },
+                OpCode::Load32(register, mem_addr) => {
+                    self.registers[*register as usize] = self.memory.get_u32(*mem_addr);
+                },
+                OpCode::Store32(register, mem_addr) => {
+                    self.memory.set_u32(*mem_addr, self.registers[*register as usize]);
+                },
+                OpCode::SystemOut(register) => {
+                    println!("{}", self.registers[*register as usize]);
+                },
+                OpCode::Add(target_register, operand_1_register, operand_2_register) => {
+                    self.registers[*target_register as usize] = self.registers[*operand_1_register as usize] + self.registers[*operand_2_register as usize];
+                },
+                OpCode::Sub(target_register, operand_1_register, operand_2_register) => {
+                    self.registers[*target_register as usize] = self.registers[*operand_1_register as usize] - self.registers[*operand_2_register as usize];
+                },
+            }
+
+            if normal_pc_move {
+                pc += 1;
+            }
+        }
+    }
+}

@@ -31,7 +31,7 @@ impl Executer {
                 },
                 OpCode::LoadC8(register, constant) => {
                     self.set_reg(register, *constant as u32);
-                }
+                },
                 OpCode::Load32(register, mem_addr) => {
                     self.set_reg(register, self.memory.get_u32(*mem_addr));
                 },
@@ -80,17 +80,20 @@ impl Executer {
                     let v_r1 = self.reg(r1);
                     self.set_reg(r1, self.reg(r2));
                     self.set_reg(r2, v_r1);
-                }
+                },
                 OpCode::CopyM(mem_addr1, mem_addr2) => {
                     self.memory.set(*mem_addr2, self.memory.get(*mem_addr1));
-                }
+                },
                 OpCode::SwapM(mem_addr1, mem_addr2) => {
                     let v_m1 = self.memory.get(*mem_addr1);
                     self.memory.set(*mem_addr1, self.memory.get(*mem_addr2));
                     self.memory.set(*mem_addr2, v_m1);
-                }
+                },
                 OpCode::Gt(r1, r2, r3) => {
                     self.set_reg(r1, (self.reg(r2) > self.reg(r3)) as u32);
+                },
+                OpCode::Lt(r1, r2, r3) => {
+                    self.set_reg(r1, (self.reg(r2) < self.reg(r3)) as u32);
                 }
             }
 

@@ -24,4 +24,5 @@ pub enum OpCode {
     SwapM(MemoryAddress, MemoryAddress),
     Add(RegisterAddress, RegisterAddress, RegisterAddress),
     Sub(RegisterAddress, RegisterAddress, RegisterAddress),
+    Div(RegisterAddress, RegisterAddress, RegisterAddress),
 }

@@ -59,6 +59,17 @@ impl Executer {
                         self.reg(operand_1_register) - self.reg(operand_2_register),
                     );
                 },
+                OpCode::Div(target_register, operand_1_register, operand_2_register) => {
+                    let divisor = self.reg(operand_2_register);
+                    if divisor == 0 {
+                        self.set_reg(target_register, 0);
+                        break;
+                    }
+                    self.set_reg(
+                        target_register,
+                        self.reg(operand_1_register) / divisor,
+                    );
+                }
                 OpCode::CopyR(r1, r2) => {
                     self.set_reg(r1, self.reg(r2));
                 },

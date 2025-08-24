@@ -53,6 +53,9 @@ impl Executer {
                 OpCode::Sub(target_register, operand_1_register, operand_2_register) => {
                     self.registers[*target_register as usize] = self.registers[*operand_1_register as usize] - self.registers[*operand_2_register as usize];
                 },
+                OpCode::CopyR(r1, r2) => {
+                    self.registers[*r1 as usize] = self.registers[*r2 as usize];
+                },
             }
 
             if normal_pc_move {

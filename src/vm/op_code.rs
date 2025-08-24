@@ -3,7 +3,7 @@ type RegisterAddress = u8;
 type ConstantU8 = u8;
 type ConstantU32 = u32;
 type MemoryAddress = u32;
-
+type InstructionAddress = u32;
 
 pub enum SystemRegister {
     SystemOut, SystemIn
@@ -29,4 +29,5 @@ pub enum OpCode {
     Gt(RegisterAddress, RegisterAddress, RegisterAddress),
     Lt(RegisterAddress, RegisterAddress, RegisterAddress),
     Eq(RegisterAddress, RegisterAddress, RegisterAddress),
+    UJMP(InstructionAddress),
 }

@@ -97,7 +97,11 @@ impl Executer {
                 },
                 OpCode::Eq(r1, r2, r3) => {
                     self.set_reg(r1, (self.reg(r2) == self.reg(r3)) as u32);
-                }
+                },
+                OpCode::UJMP(instruction_address) => {
+                    pc = *instruction_address as usize;
+                    normal_pc_move = false;
+                },
             }
 
             if normal_pc_move {

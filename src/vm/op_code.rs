@@ -21,7 +21,7 @@ pub enum OpCode {
     CopyR(RegisterAddress, RegisterAddress),
     SwapR(RegisterAddress, RegisterAddress),
     CopyM(MemoryAddress, MemoryAddress),
-    //SwapM(MemoryAddress, MemoryAddress),
+    SwapM(MemoryAddress, MemoryAddress),
     Add(RegisterAddress, RegisterAddress, RegisterAddress),
     Sub(RegisterAddress, RegisterAddress, RegisterAddress),
 }

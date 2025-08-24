@@ -64,6 +64,11 @@ impl Executer {
                 OpCode::CopyM(mem_addr1, mem_addr2) => {
                     self.memory.set(*mem_addr2, self.memory.get(*mem_addr1));
                 }
+                OpCode::SwapM(mem_addr1, mem_addr2) => {
+                    let v_m1 = self.memory.get(*mem_addr1);
+                    self.memory.set(*mem_addr1, self.memory.get(*mem_addr2));
+                    self.memory.set(*mem_addr2, v_m1);
+                }
             }
 
             if normal_pc_move {

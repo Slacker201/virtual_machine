@@ -56,6 +56,11 @@ impl Executer {
                 OpCode::CopyR(r1, r2) => {
                     self.registers[*r1 as usize] = self.registers[*r2 as usize];
                 },
+                OpCode::SwapR(r1, r2) => {
+                    let v_r1 = self.registers[*r1 as usize];
+                    self.registers[*r1 as usize] = self.registers[*r2 as usize];
+                    self.registers[*r2 as usize] = v_r1;
+                }
             }
 
             if normal_pc_move {

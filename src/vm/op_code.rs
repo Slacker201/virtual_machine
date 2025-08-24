@@ -19,7 +19,7 @@ pub enum OpCode {
     Store32(RegisterAddress, MemoryAddress),
     SystemOut(RegisterAddress),
     CopyR(RegisterAddress, RegisterAddress),
-    //SwapR(RegisterAddress, RegisterAddress),
+    SwapR(RegisterAddress, RegisterAddress),
     //CopyM(MemoryAddress, MemoryAddress),
     //SwapM(MemoryAddress, MemoryAddress),
     Add(RegisterAddress, RegisterAddress, RegisterAddress),

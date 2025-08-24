@@ -27,39 +27,45 @@ impl Executer {
 
             match &bytecode[pc] {
                 OpCode::LoadC32(register, constant) => {
-                    self.registers[*register as usize] = *constant;
+                    self.set_reg(register, *constant);
                 },
                 OpCode::LoadC8(register, constant) => {
-                    self.registers[*register as usize] = *constant as u32;
+                    self.set_reg(register, *constant as u32);
                 }
                 OpCode::Load32(register, mem_addr) => {
-                    self.registers[*register as usize] = self.memory.get_u32(*mem_addr);
+                    self.set_reg(register, self.memory.get_u32(*mem_addr));
                 },
                 OpCode::Load8(register, mem_addr) => {
-                    self.registers[*register as usize] = self.memory.get(*mem_addr) as u32;
+                    self.set_reg(register, self.memory.get(*mem_addr) as u32);
                 }
                 OpCode::Store32(register, mem_addr) => {
-                    self.memory.set_u32(*mem_addr, self.registers[*register as usize]);
+                    self.memory.set_u32(*mem_addr, self.reg(register));
                 },
                 OpCode::Store8(register, mem_addr) => {
-                    self.memory.set(*mem_addr, self.registers[*register as usize] as u8);
+                    self.memory.set(*mem_addr, self.reg(register) as u8);
                 }
                 OpCode::SystemOut(register) => {
-                    println!("{}", self.registers[*register as usize]);
+                    println!("{}", self.reg(register));
                 },
                 OpCode::Add(target_register, operand_1_register, operand_2_register) => {
-                    self.registers[*target_register as usize] = self.registers[*operand_1_register as usize] + self.registers[*operand_2_register as usize];
+                    self.set_reg(
+                        target_register,
+                        self.reg(operand_1_register) + self.reg(operand_2_register),
+                    );
                 },
                 OpCode::Sub(target_register, operand_1_register, operand_2_register) => {
-                    self.registers[*target_register as usize] = self.registers[*operand_1_register as usize] - self.registers[*operand_2_register as usize];
+                    self.set_reg(
+                        target_register,
+                        self.reg(operand_1_register) - self.reg(operand_2_register),
+                    );
                 },
                 OpCode::CopyR(r1, r2) => {
-                    self.registers[*r1 as usize] = self.registers[*r2 as usize];
+                    self.set_reg(r1, self.reg(r2));
                 },
                 OpCode::SwapR(r1, r2) => {
-                    let v_r1 = self.registers[*r1 as usize];
-                    self.registers[*r1 as usize] = self.registers[*r2 as usize];
-                    self.registers[*r2 as usize] = v_r1;
+                    let v_r1 = self.reg(r1);
+                    self.set_reg(r1, self.reg(r2));
+                    self.set_reg(r2, v_r1);
                 }
                 OpCode::CopyM(mem_addr1, mem_addr2) => {
                     self.memory.set(*mem_addr2, self.memory.get(*mem_addr1));
@@ -75,5 +81,15 @@ impl Executer {
                 pc += 1;
             }
         }
+    }
+
+
+
+    fn reg(&self, reg_addr: &u8) -> u32 {
+        self.registers[*reg_addr as usize]
+    }
+
+    fn set_reg(&mut self, reg_addr: &u8, val: u32) {
+        self.registers[*reg_addr as usize] = val;
     }
 }

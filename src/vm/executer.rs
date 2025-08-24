@@ -29,6 +29,9 @@ impl Executer {
                 OpCode::LoadC32(register, constant) => {
                     self.registers[*register as usize] = *constant;
                 },
+                OpCode::LoadC8(register, constant) => {
+                    self.registers[*register as usize] = *constant as u32;
+                }
                 OpCode::Load32(register, mem_addr) => {
                     self.registers[*register as usize] = self.memory.get_u32(*mem_addr);
                 },

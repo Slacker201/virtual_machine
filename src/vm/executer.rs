@@ -108,6 +108,7 @@ impl Executer {
                         normal_pc_move = false;
                     }
                 }
+                OpCode::NOP => {}
             }
 
             if normal_pc_move {

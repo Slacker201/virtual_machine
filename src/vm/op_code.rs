@@ -25,4 +25,5 @@ pub enum OpCode {
     Add(RegisterAddress, RegisterAddress, RegisterAddress),
     Sub(RegisterAddress, RegisterAddress, RegisterAddress),
     Div(RegisterAddress, RegisterAddress, RegisterAddress),
+    Mul(RegisterAddress, RegisterAddress, RegisterAddress),
 }

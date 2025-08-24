@@ -69,6 +69,9 @@ impl Executer {
                         target_register,
                         self.reg(operand_1_register) / divisor,
                     );
+                },
+                OpCode::Mul(target_register, operand_1_register, operand_2_register) => {
+                    self.set_reg(target_register, self.reg(operand_1_register) * self.reg(operand_2_register));
                 }
                 OpCode::CopyR(r1, r2) => {
                     self.set_reg(r1, self.reg(r2));

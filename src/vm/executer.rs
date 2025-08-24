@@ -35,6 +35,9 @@ impl Executer {
                 OpCode::Load32(register, mem_addr) => {
                     self.registers[*register as usize] = self.memory.get_u32(*mem_addr);
                 },
+                OpCode::Load8(register, mem_addr) => {
+                    self.registers[*register as usize] = self.memory.get(*mem_addr) as u32;
+                }
                 OpCode::Store32(register, mem_addr) => {
                     self.memory.set_u32(*mem_addr, self.registers[*register as usize]);
                 },

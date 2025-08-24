@@ -13,7 +13,7 @@ pub enum SystemRegister {
 pub enum OpCode {
     LoadC8(RegisterAddress, ConstantU8),
     LoadC32(RegisterAddress, ConstantU32),
-    //Load8(RegisterAddress, MemoryAddress),
+    Load8(RegisterAddress, MemoryAddress),
     Load32(RegisterAddress, MemoryAddress),
     //Store8(RegisterAddress, MemoryAddress),
     Store32(RegisterAddress, MemoryAddress),
